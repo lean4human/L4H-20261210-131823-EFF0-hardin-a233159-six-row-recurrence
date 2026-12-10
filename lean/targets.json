@@ -24,6 +24,30 @@
           "value": "该递推利用前九项计数确定所有更宽的六行条状数组的计数，将这一受限数组枚举问题中的经验关系推广为在原文指定范围内成立的定理。"
         }
       },
+      "review": {
+        "boundary_cases": "Offset zero gives width sixteen, with all predecessors at widths fifteen through seven. Array successor bounds prevent any wraparound.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asserts the equality of the count and the signed sum of its preceding nine counts, with integer arithmetic.",
+          "correspondence": "At source width m = n + 16 every lag j corresponds to the Lean count at n + 16 − j and carries its original signed coefficient.",
+          "definitions": "A labeled array is a function from Fin 6 × Fin n to Fin 3, and the finite count retains exactly the functions that obey both adjacent-pair tests.",
+          "hypotheses": "The recurrence starts at positive integer width sixteen. The horizontal and antidiagonal predicates only compare pairs within array bounds.",
+          "reviewer": "site-review-GMZWgZmGf2wS2uxNw_qaZivnORCYt5LLTI-ng-eUSPU",
+          "scope": "The source assertion concerns row six of A233155. The other row heights, minimal order and sharpness of the onset are outside this identity.",
+          "source_statement": "OEIS A233159 NAME, OFFSET and the sole empirical FORMULA together specify the six-row array count and its recurrence for every integer width greater than fifteen."
+        },
+        "dependencies": "The frozen definition uses Mathlib finite sets, finite functions and integer arithmetic. The separate registered TrureTuring result uses U6, the matching six-row count.",
+        "domains": "Widths in the source sequence are positive integers. The target ranges over natural offsets, finite array domains and integer-valued recurrence terms.",
+        "evidence": {
+          "audit_sha256": "19791f93784e7ac73b99f4a39a57d91ed400f9d124124d5274418a1c9f7ffd0a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4204671068a50944bb2742954762154b4a1eac80b2c7772a5208b72da8994b20"
+        },
+        "nonvacuity": "The array count is meaningful at every relevant width because all-zero arrays satisfy every bond condition. The target asserts each equality directly.",
+        "preparer": "site-publication-9ae225a2c01b861cccfe2e6fd1bb541e6047ac08",
+        "reviewer": "site-review-GMZWgZmGf2wS2uxNw_qaZivnORCYt5LLTI-ng-eUSPU",
+        "source_sha256": "9afa8360734c9759c85159770bce0f019c486089fc0beb35bad2aee5132c7a54",
+        "target_digest": "52eec51ce9ae2f48d3007ef584411f4d9312b2db6671e9ee0cf1a3fef449ff2a"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "9ae225a2c01b861cccfe2e6fd1bb541e6047ac08",
         "sha256": "9afa8360734c9759c85159770bce0f019c486089fc0beb35bad2aee5132c7a54"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "52eec51ce9ae2f48d3007ef584411f4d9312b2db6671e9ee0cf1a3fef449ff2a"
     }
   }
