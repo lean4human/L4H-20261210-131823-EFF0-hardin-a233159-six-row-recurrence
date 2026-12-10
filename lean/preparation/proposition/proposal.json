@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ count the $6\\times n$ arrays over $\\{0,1,2\\}$",
+      "id": "array-count",
+      "lean_fragment": "def hardinA233159Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun f : Fin 6 × Fin n → Fin 3 => hardinA233159Legal f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every horizontal pair $(i,j),(i,j+1)$ and every antidiagonal pair $(i,j+1),(i+1,j)$ within the array, the two entries have sum different from $2$. Each labeled array is counted individually. Vertical and main-diagonal pairs are unrestricted.",
+      "id": "adjacency",
+      "lean_fragment": "def hardinA233159RowLegal {k : ℕ} (r : HardinA233159Row k) : Prop :=\n  ∀ (j : Fin k) (h : j.val + 1 < k),\n    (r j).val + (r ⟨j.val + 1, h⟩).val ≠ 2\n\ndef hardinA233159Compatible {k : ℕ} (r s : HardinA233159Row k) : Prop :=\n  ∀ (j : Fin k) (h : j.val + 1 < k),\n    (r ⟨j.val + 1, h⟩).val + (s j).val ≠ 2\n\nprivate instance hardinA233159DecidableRowLegal {k : ℕ} (r : HardinA233159Row k) :\n    Decidable (hardinA233159RowLegal r) :=\n  inferInstanceAs (Decidable (∀ _ _, _))\n\nprivate instance hardinA233159DecidableCompatible {k : ℕ} (r s : HardinA233159Row k) :\n    Decidable (hardinA233159Compatible r s) :=\n  inferInstanceAs (Decidable (∀ _ _, _))\n\ndef hardinA233159Legal {k n : ℕ} (f : Fin n × Fin k → Fin 3) : Prop :=\n  (∀ i, hardinA233159RowLegal (fun j => f (i, j))) ∧\n  (∀ (i : Fin n) (h : i.val + 1 < n),\n    hardinA233159Compatible (fun j => f (i, j)) (fun j => f (⟨i.val + 1, h⟩, j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the empirical recurrence in OEIS A233159 for every integer $n>15$:",
+      "id": "width-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (hardinA233159Count (n + 16) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\na(n)={}&30a(n-1)-283a(n-2)+1038a(n-3)\\\\\n&-573a(n-4)-6705a(n-5)+21056a(n-6)\\\\\n&-27636a(n-7)+17216a(n-8)-4128a(n-9).\n\\end{aligned}\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (hardinA233159Count (n + 16) : ℤ) =\n    30 * (hardinA233159Count (n + 15) : ℤ) -\n    283 * (hardinA233159Count (n + 14) : ℤ) +\n    1038 * (hardinA233159Count (n + 13) : ℤ) -\n    573 * (hardinA233159Count (n + 12) : ℤ) -\n    6705 * (hardinA233159Count (n + 11) : ℤ) +\n    21056 * (hardinA233159Count (n + 10) : ℤ) -\n    27636 * (hardinA233159Count (n + 9) : ℤ) +\n    17216 * (hardinA233159Count (n + 8) : ℤ) -\n    4128 * (hardinA233159Count (n + 7) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ae225a2c01b861cccfe2e6fd1bb541e6047ac08",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the literal labeled array count and the full signed recurrence for every width greater than fifteen.",
+      "credit": "OEIS credits the A233159 entry to R. H. Hardin on 5 December 2013 and labels the recurrence empirical. TrureTuring supplies the separately cited formal proof.",
+      "motivation": "Proving the empirical recurrence gives a uniform way to compute the counts for wider six-row arrays from their preceding nine counts.",
+      "statement": "Let $a(n)$ count the $6\\times n$ arrays over $\\{0,1,2\\}$ in which horizontally or antidiagonally adjacent entries never sum to $2$. Prove the empirical recurrence in OEIS A233159 for every integer $n>15$:\n\n$$\n\\begin{aligned}\na(n)={}&30a(n-1)-283a(n-2)+1038a(n-3)\\\\\n&-573a(n-4)-6705a(n-5)+21056a(n-6)\\\\\n&-27636a(n-7)+17216a(n-8)-4128a(n-9).\n\\end{aligned}\n$$",
+      "title": "Hardin’s empirical ninth-order recurrence for six-row arrays (OEIS A233159)"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画逐个计数的带标号数组，并形式化列数大于十五时完整的带符号递推式。",
+      "credit": "OEIS A233159 条目署名 R. H. Hardin，署名日期为 2013 年 12 月 5 日。原条目将递推标为经验公式，形式化证明另引 TrureTuring。",
+      "motivation": "证明经验递推式后，可以用前九项计数统一计算更宽的六行数组的个数。",
+      "statement": "令 $a(n)$ 表示元素取值于 $\\{0,1,2\\}$、任意水平或反对角线相邻的两个元素之和均不等于 $2$ 的 $6\\times n$ 数组的个数。证明 OEIS A233159 中的经验递推式对每个整数 $n>15$ 都成立：\n\n$$\n\\begin{aligned}\na(n)={}&30a(n-1)-283a(n-2)+1038a(n-3)\\\\\n&-573a(n-4)-6705a(n-5)+21056a(n-6)\\\\\n&-27636a(n-7)+17216a(n-8)-4128a(n-9).\n\\end{aligned}\n$$",
+      "title": "Hardin 的六行数组九阶经验递推（OEIS A233159）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131823-EFF0-hardin-a233159-six-row-recurrence",
+  "review_scope": {
+    "boundary_cases": "Offset zero gives width sixteen, with all predecessors at widths fifteen through seven. Array successor bounds prevent any wraparound.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts the equality of the count and the signed sum of its preceding nine counts, with integer arithmetic.",
+      "correspondence": "At source width m = n + 16 every lag j corresponds to the Lean count at n + 16 − j and carries its original signed coefficient.",
+      "definitions": "A labeled array is a function from Fin 6 × Fin n to Fin 3, and the finite count retains exactly the functions that obey both adjacent-pair tests.",
+      "hypotheses": "The recurrence starts at positive integer width sixteen. The horizontal and antidiagonal predicates only compare pairs within array bounds.",
+      "reviewer": "site-review-GMZWgZmGf2wS2uxNw_qaZivnORCYt5LLTI-ng-eUSPU",
+      "scope": "The source assertion concerns row six of A233155. The other row heights, minimal order and sharpness of the onset are outside this identity.",
+      "source_statement": "OEIS A233159 NAME, OFFSET and the sole empirical FORMULA together specify the six-row array count and its recurrence for every integer width greater than fifteen."
+    },
+    "dependencies": "The frozen definition uses Mathlib finite sets, finite functions and integer arithmetic. The separate registered TrureTuring result uses U6, the matching six-row count.",
+    "domains": "Widths in the source sequence are positive integers. The target ranges over natural offsets, finite array domains and integer-valued recurrence terms.",
+    "nonvacuity": "The array count is meaningful at every relevant width because all-zero arrays satisfy every bond condition. The target asserts each equality directly.",
+    "preparer": "site-publication-9ae225a2c01b861cccfe2e6fd1bb541e6047ac08",
+    "reviewer": "site-review-GMZWgZmGf2wS2uxNw_qaZivnORCYt5LLTI-ng-eUSPU",
+    "source_sha256": "9afa8360734c9759c85159770bce0f019c486089fc0beb35bad2aee5132c7a54",
+    "target_digest": "52eec51ce9ae2f48d3007ef584411f4d9312b2db6671e9ee0cf1a3fef449ff2a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A233159, FORMULA, the sole line beginning “Empirical: a(n) = 30*a(n-1)”, ending “for n>15”. NAME defines the arrays, OFFSET is 1,1, COMMENTS identifies row 6 of A233155, and AUTHOR credits R. H. Hardin (Dec 05 2013).",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited on OEIS A233159, whose FORMULA labels the recurrence empirical. The fixed TrureTuring declaration D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233159Row.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves every source index starting at 16 for the literal labeled-array count. The entry date is documented, but the date when the empirical formula was added and worldwide priority have not been established.",
+    "revision": "9ae225a2c01b861cccfe2e6fd1bb541e6047ac08",
+    "sha256": "9afa8360734c9759c85159770bce0f019c486089fc0beb35bad2aee5132c7a54"
+  },
+  "source_digest": "9afa8360734c9759c85159770bce0f019c486089fc0beb35bad2aee5132c7a54",
+  "sources": {
+    "README.md": {
+      "sha256": "9afa8360734c9759c85159770bce0f019c486089fc0beb35bad2aee5132c7a54"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev HardinA233159Row (k : ℕ) := Fin k → Fin 3\n\ndef hardinA233159RowLegal {k : ℕ} (r : HardinA233159Row k) : Prop :=\n  ∀ (j : Fin k) (h : j.val + 1 < k),\n    (r j).val + (r ⟨j.val + 1, h⟩).val ≠ 2\n\ndef hardinA233159Compatible {k : ℕ} (r s : HardinA233159Row k) : Prop :=\n  ∀ (j : Fin k) (h : j.val + 1 < k),\n    (r ⟨j.val + 1, h⟩).val + (s j).val ≠ 2\n\nprivate instance hardinA233159DecidableRowLegal {k : ℕ} (r : HardinA233159Row k) :\n    Decidable (hardinA233159RowLegal r) :=\n  inferInstanceAs (Decidable (∀ _ _, _))\n\nprivate instance hardinA233159DecidableCompatible {k : ℕ} (r s : HardinA233159Row k) :\n    Decidable (hardinA233159Compatible r s) :=\n  inferInstanceAs (Decidable (∀ _ _, _))\n\ndef hardinA233159Legal {k n : ℕ} (f : Fin n × Fin k → Fin 3) : Prop :=\n  (∀ i, hardinA233159RowLegal (fun j => f (i, j))) ∧\n  (∀ (i : Fin n) (h : i.val + 1 < n),\n    hardinA233159Compatible (fun j => f (i, j)) (fun j => f (⟨i.val + 1, h⟩, j)))\n\nprivate instance hardinA233159DecidableLegal {k n : ℕ} (f : Fin n × Fin k → Fin 3) :\n    Decidable (hardinA233159Legal f) :=\n  inferInstanceAs (Decidable (_ ∧ _))\n\ndef hardinA233159Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun f : Fin 6 × Fin n → Fin 3 => hardinA233159Legal f)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (hardinA233159Count (n + 16) : ℤ) =\n    30 * (hardinA233159Count (n + 15) : ℤ) -\n    283 * (hardinA233159Count (n + 14) : ℤ) +\n    1038 * (hardinA233159Count (n + 13) : ℤ) -\n    573 * (hardinA233159Count (n + 12) : ℤ) -\n    6705 * (hardinA233159Count (n + 11) : ℤ) +\n    21056 * (hardinA233159Count (n + 10) : ℤ) -\n    27636 * (hardinA233159Count (n + 9) : ℤ) +\n    17216 * (hardinA233159Count (n + 8) : ℤ) -\n    4128 * (hardinA233159Count (n + 7) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "52eec51ce9ae2f48d3007ef584411f4d9312b2db6671e9ee0cf1a3fef449ff2a"
+  },
+  "target_id": "proposition"
+}

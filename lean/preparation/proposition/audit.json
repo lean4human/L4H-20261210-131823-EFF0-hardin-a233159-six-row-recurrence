@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source sequence starts at width one by OFFSET 1,1. The target recurrence uses widths at least seven throughout.",
+      "clause": "array-count",
+      "conclusion": "The cardinality of the filtered universe is the literal count a(n) of labeled arrays.",
+      "definitions": "The function type Fin 6 × Fin n → Fin 3 represents six rows, n columns and exactly the entry values zero through two.",
+      "dependencies": "The count uses the finite function universe, the decidability of hardinA233159Legal and Finset.card.",
+      "hypotheses": "The filter retains precisely those functions satisfying hardinA233159Legal, the conjunction of the horizontal and antidiagonal exclusions.",
+      "nonvacuity": "For each positive width the all-zero array is legal because its adjacent sums are zero.",
+      "quantifiers": "For each width the count ranges over every labeled function on the six rows and the columns.",
+      "scope_and_credit": "OEIS A233159 NAME gives the six-row count for the entry credited to R. H. Hardin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor bounds avoid wraparound at the last column and last row. At width one both sets of tested pairs are empty.",
+      "clause": "adjacency",
+      "conclusion": "In both orientations, a pair sums to two exactly when one entry equals the complement 2−x of the other. The predicate forbids those pairs.",
+      "definitions": "hardinA233159RowLegal tests (i,j) with (i,j+1). hardinA233159Compatible tests (i,j+1) with (i+1,j) through the consecutive rows in hardinA233159Legal.",
+      "dependencies": "The predicate uses Fin bounds, natural-number entry values and the two explicitly defined local pair tests.",
+      "hypotheses": "A successor column must lie within the width, and an antidiagonal pair also requires the successor row to lie within the height.",
+      "nonvacuity": "At the widths used by the recurrence both orientations have in-bounds pairs, and the all-zero array passes both checks.",
+      "quantifiers": "Every row is checked horizontally, and each pair of consecutive rows is checked at every legal antidiagonal position.",
+      "scope_and_credit": "The definitions retain the horizontal and antidiagonal orientations in A233159 NAME. Vertical and main-diagonal pairs remain unrestricted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parameter zero gives the first source width sixteen, and its ninth predecessor has width seven.",
+      "clause": "width-range",
+      "conclusion": "The shifted universal quantifier ranges over exactly the integer widths covered by the OEIS formula.",
+      "definitions": "The left side of the Lean equality counts arrays at width n + 16 for the universally quantified natural parameter n.",
+      "dependencies": "The index correspondence uses the arithmetic fact that n ↦ n + 16 maps naturals bijectively to integers at least sixteen.",
+      "hypotheses": "The only onset condition is m > 15. The natural parameter starts at zero and imposes no further condition.",
+      "nonvacuity": "The first instance is present at parameter zero and every larger integer width also has a natural parameter.",
+      "quantifiers": "For every integer width m greater than fifteen there is a unique natural parameter n equal to m minus sixteen.",
+      "scope_and_credit": "OEIS A233159 FORMULA gives the threshold for the empirical identity. Minimal onset is outside that assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first source width, the right side uses widths fifteen through seven, all in the indexed sequence.",
+      "clause": "signed-recurrence",
+      "conclusion": "The signed coefficients at lags one through nine are 30, −283, 1038, −573, −6705, 21056, −27636, 17216 and −4128 in both texts.",
+      "definitions": "Each count is cast to the integers before the signed linear combination. At width m = n + 16, lag j uses width n + 16 − j.",
+      "dependencies": "The frozen target uses its own array count and integer arithmetic. TrureTuring result supplies the corresponding separately credited proof.",
+      "hypotheses": "Every term uses the same count with the array alphabet and pair tests fixed. No initial-value hypotheses are part of the identity.",
+      "nonvacuity": "Every term is a well-defined finite cardinality at an in-range width, and the equality is an unconditional obligation.",
+      "quantifiers": "One equality holds for every natural parameter, with the nine earlier counts taken at consecutive lags from one through nine.",
+      "scope_and_credit": "A233159 records the identity as empirical in the entry credited to Hardin. TrureTuring proves the full identity at the cited revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4204671068a50944bb2742954762154b4a1eac80b2c7772a5208b72da8994b20",
+  "repository": "lean4human/L4H-20261210-131823-EFF0-hardin-a233159-six-row-recurrence",
+  "reviewer_operation": "site-review-GMZWgZmGf2wS2uxNw_qaZivnORCYt5LLTI-ng-eUSPU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A233159 NAME defines the eligible six-row arrays, OFFSET starts the sequence at one, COMMENTS identifies row six of A233155, and FORMULA contains one empirical equality for widths greater than fifteen. The frozen manuscript spells out both orientations and labeled counting, and the four audited clauses cover the resulting count, pair predicates, onset and all nine signed terms.",
+  "source_digest": "9afa8360734c9759c85159770bce0f019c486089fc0beb35bad2aee5132c7a54",
+  "target_id": "proposition"
+}
