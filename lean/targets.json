@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-131823-EFF0-hardin-a233159-six-row-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ count the $6\\times n$ arrays over $\\{0,1,2\\}$ in which horizontally or antidiagonally adjacent entries never sum to $2$. Prove the empirical recurrence in OEIS A233159 for every integer $n>15$:\n\n$$\n\\begin{aligned}\na(n)={}&30a(n-1)-283a(n-2)+1038a(n-3)\\\\\n&-573a(n-4)-6705a(n-5)+21056a(n-6)\\\\\n&-27636a(n-7)+17216a(n-8)-4128a(n-9).\n\\end{aligned}\n$$",
+          "title": "Hardin’s empirical ninth-order recurrence for six-row arrays (OEIS A233159)",
+          "value": "The recurrence determines the counts of every larger six-row strip from the preceding nine counts, upgrading the empirical relation to an all-width theorem on this constrained array enumeration."
+        },
+        "zh": {
+          "statement": "令 $a(n)$ 表示元素取值于 $\\{0,1,2\\}$、任意水平或反对角线相邻的两个元素之和均不等于 $2$ 的 $6\\times n$ 数组的个数。证明 OEIS A233159 中的经验递推式对每个整数 $n>15$ 都成立：\n\n$$\n\\begin{aligned}\na(n)={}&30a(n-1)-283a(n-2)+1038a(n-3)\\\\\n&-573a(n-4)-6705a(n-5)+21056a(n-6)\\\\\n&-27636a(n-7)+17216a(n-8)-4128a(n-9).\n\\end{aligned}\n$$",
+          "title": "Hardin 的六行数组九阶经验递推（OEIS A233159）",
+          "value": "该递推利用前九项计数确定所有更宽的六行条状数组的计数，将这一受限数组枚举问题中的经验关系推广为在原文指定范围内成立的定理。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A233159, FORMULA, the sole line beginning “Empirical: a(n) = 30*a(n-1)”, ending “for n>15”. NAME defines the arrays, OFFSET is 1,1, COMMENTS identifies row 6 of A233155, and AUTHOR credits R. H. Hardin (Dec 05 2013).",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited on OEIS A233159, whose FORMULA labels the recurrence empirical. The fixed TrureTuring declaration D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233159Row.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves every source index starting at 16 for the literal labeled-array count. The entry date is documented, but the date when the empirical formula was added and worldwide priority have not been established.",
+        "revision": "9ae225a2c01b861cccfe2e6fd1bb541e6047ac08",
+        "sha256": "9afa8360734c9759c85159770bce0f019c486089fc0beb35bad2aee5132c7a54"
+      },
+      "state": "preparing",
+      "target_digest": "52eec51ce9ae2f48d3007ef584411f4d9312b2db6671e9ee0cf1a3fef449ff2a"
+    }
+  }
 }
